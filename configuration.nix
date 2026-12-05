@@ -5,6 +5,11 @@
 { config, pkgs, vars, ... }:
 
 {
+  # Agenix configuration
+  age.identityPaths = [
+    "/etc/ssh/agenix"
+  ];
+
   system.stateVersion = vars.systemStateVersion; # This option defines the first version of NixOS you have installed on this particular machine. Do NOT change on upgrades.
   # Copy the NixOS configuration file and link it from the resulting system
   # (/run/current-system/configuration.nix). This is useful in case you
@@ -53,7 +58,6 @@
   # Enable the KDE Plasma Desktop Environment.
   services.displayManager.sddm.enable = true;
   services.desktopManager.plasma6.enable = true;
-
 
   # Configure keymap in X11
   services.xserver.xkb = {
