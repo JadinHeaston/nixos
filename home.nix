@@ -9,6 +9,13 @@
   home.homeDirectory = "/home/${vars.username}";
   home.stateVersion = "26.05";
 
+  # Default editor
+  home.sessionVariables = {
+    EDITOR = "nvim";
+    VISUAL = "nvim";
+    SUDO_EDITOR = "${pkgs.neovim}/bin/nvim";
+  };
+
   programs.plasma = {
     enable = true;
 

@@ -112,6 +112,17 @@
     vlc
   ];
 
+  # Ensure the default editor is installed for root
+  users.users.root.packages = [ pkgs.neovim ];
+
+  # Setting root default editor. Runs for interactive shells (like `sudo su`)
+  environment.interactiveShellInit = ''
+    if [ "$(id -u)" -eq 0 ]; then
+      export EDITOR="nvim"
+      export VISUAL="nvim"
+    fi
+  '';
+
   services.libinput = {
     enable = true;
     touchpad = {
