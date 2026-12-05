@@ -30,38 +30,53 @@
   }:
 
   let
-    vars = import ./config/vars.nix;
-  in
-  {
-    nixosConfigurations.${vars.hostname} = nixpkgs.lib.nixosSystem {
-      system = vars.system;
+    hostsDir = ./hosts;
 
-      specialArgs = {
-        inherit inputs vars;
+    hostNames = builtins.attrNames (
+      nixpkgs.lib.filterAttrs
+        (_: type: type == "directory")
+        (builtins.readDir hostsDir)
+    );
+
+    mkHost = hostname:
+      let
+        hostDir = hostsDir + "/${hostname}";
+        vars = import (hostDir + "/vars.nix");
+      in
+      nixpkgs.lib.nixosSystem {
+        system = vars.system;
+
+        specialArgs = {
+          inherit inputs vars;
+        };
+
+        modules = [
+          ./configuration.nix
+
+          ./hosts/default.nix
+
+          (hostDir + "/hardware-configuration.nix")
+
+          home-manager.nixosModules.default
+          agenix.nixosModules.default
+
+          {
+            home-manager = {
+              useGlobalPkgs = true;
+              useUserPackages = true;
+
+              extraSpecialArgs = {
+                inherit inputs vars;
+              };
+
+              users.${vars.username} = import ./home.nix;
+            };
+          }
+        ];
       };
 
-      modules = [
-        ./configuration.nix
-
-        # Home Manager
-        home-manager.nixosModules.default
-
-        # Agenix
-        agenix.nixosModules.default
-
-        {
-          home-manager = {
-            useGlobalPkgs = true;
-            useUserPackages = true;
-
-            extraSpecialArgs = {
-              inherit inputs vars;
-            };
-
-            users.${vars.username} = import ./home.nix;
-          };
-        }
-      ];
-    };
+  in
+  {
+    nixosConfigurations = nixpkgs.lib.genAttrs hostNames mkHost;
   };
 }
