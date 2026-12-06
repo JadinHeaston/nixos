@@ -1,16 +1,14 @@
-# Edit this configuration file to define what should be installed on
-# your system. Help is available in the configuration.nix(5) man page, on
+# Edit this configuration file to define what should be installed on your system. Help is available in the configuration.nix(5) man page, on
 # https://search.nixos.org/options and in the NixOS manual (`nixos-help`).
 
 { config, pkgs, vars, ... }:
 
 {
   # Agenix configuration
-  age.identityPaths = [
-    "/etc/ssh/agenix"
+  imports = [
+    ./modules/nixos/agenix.nix
   ];
 
-  system.stateVersion = vars.systemStateVersion; # This option defines the first version of NixOS you have installed on this particular machine. Do NOT change on upgrades.
   # Copy the NixOS configuration file and link it from the resulting system
   # (/run/current-system/configuration.nix). This is useful in case you
   # accidentally delete configuration.nix.
@@ -134,15 +132,37 @@
     };
   };
 
-  services.davfs2.enable = true;
-  fileSystems."/mnt/webdav" = {
-    device = "https://example.com/remote.php/dav/files/username/";
-    fsType = "davfs";
-    options = [
-      "noauto"
-      "user"
-      "nofail"
-    ];
+  # KeeDav Configuration
+  services.davfs2 = {
+    enable = true;
+  
+    settings.globalSection.ask_auth = false;
+  };
+  systemd.services.webdav-mount = {
+    description = "Mount KeeDav (KeePass WebDAV)";
+  
+    wantedBy = [ "multi-user.target" ];
+    after = [ "network-online.target" ];
+    wants = [ "network-online.target" ];
+  
+    serviceConfig = {
+      Type = "oneshot";
+      RemainAfterExit = true;
+  
+      ExecStart = pkgs.writeShellScript "mount-keedav" ''
+        set -euo pipefail
+  
+        mkdir -p /mnt/keedav
+  
+        url="$(${pkgs.gawk}/bin/awk 'NR == 1 { print $1 }' /etc/davfs2/secrets)"
+  
+        ${pkgs.davfs2}/bin/mount.davfs \
+          "$url" \
+          /mnt/keedav
+      '';
+  
+      ExecStop = "${pkgs.util-linux}/bin/umount /mnt/keedav";
+    };
   };
 
   # Some programs need SUID wrappers, can be configured further or are
