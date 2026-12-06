@@ -37,7 +37,7 @@
 	screen = "all";
         height = 44;
         floating = false;
-	hiding = "autohide";
+	hiding = "dodgewindows";
 
         widgets = [
           "org.kde.plasma.kickoff"
