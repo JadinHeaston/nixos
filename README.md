@@ -6,7 +6,7 @@ This is my Nix OS Configuration. Use at your own risk. :)
 
 Reload: `sudo nixos-rebuild switch --flake .#{HOST_ENTRY}`
 
-
+Reload Plasma: `systemctl -M {USERNAME}@ --user restart plasma-plasmashell.service`
 
 ## Agenix
 

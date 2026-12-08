@@ -78,6 +78,11 @@
     # jack.enable = true;
   };
 
+  # Attempting to fix audio popping
+  boot.extraModprobeConfig = ''
+    options snd_hda_intel power_save=0
+  '';
+
   # Enable touchpad support (enabled default in most desktopManager).
   # services.libinput.enable = true;
 
@@ -135,9 +140,9 @@
   # KeeDav Configuration
   services.davfs2 = {
     enable = true;
-  
     settings.globalSection.ask_auth = false;
   };
+  
   systemd.services.webdav-mount = {
     description = "Mount KeeDav (KeePass WebDAV)";
   
@@ -154,9 +159,13 @@
   
         mkdir -p /mnt/keedav
   
+        uid="$(${pkgs.coreutils}/bin/id -u ${vars.username})"
+        gid="$(${pkgs.coreutils}/bin/id -g ${vars.username})"
+  
         url="$(${pkgs.gawk}/bin/awk 'NR == 1 { print $1 }' /etc/davfs2/secrets)"
   
         ${pkgs.davfs2}/bin/mount.davfs \
+          -o "uid=$uid,gid=$gid,file_mode=0660,dir_mode=0770" \
           "$url" \
           /mnt/keedav
       '';
@@ -164,7 +173,6 @@
       ExecStop = "${pkgs.util-linux}/bin/umount /mnt/keedav";
     };
   };
-
   # Some programs need SUID wrappers, can be configured further or are
   # started in user sessions.
   # programs.mtr.enable = true;

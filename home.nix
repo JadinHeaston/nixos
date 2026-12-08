@@ -51,6 +51,90 @@
               ];
             };
           }
+          
+          "org.kde.plasma.panelspacer"
+
+          # CPU monitor
+          {
+            systemMonitor = {
+              title = "CPU";
+              displayStyle = "org.kde.ksysguard.colorgrid";
+              sensors = [
+                {
+                  name = "cpu/all/usage";
+                  color = "255,137,53";
+                  label = "CPU";
+                }
+              ];
+            };
+          }
+          
+	  # SPACER
+          {
+            name = "org.kde.plasma.panelspacer";
+            config = {
+              General = {
+                expanding = false;
+                length = 10; # Fixed width/height in pixels
+              };
+            };
+          }
+
+          # Memory monitor
+          {
+            systemMonitor = {
+              title = "Memory";
+              displayStyle = "org.kde.ksysguard.colorgrid";
+              sensors = [
+                {
+                  name = "memory/physical/usedPercent";
+                  color = "100,180,255";
+                  label = "Memory";
+                }
+              ];
+            };
+          }
+          
+	  # SPACER
+          {
+            name = "org.kde.plasma.panelspacer";
+            config = {
+              General = {
+                expanding = false;
+                length = 10; # Fixed width/height in pixels
+              };
+            };
+          }
+
+          # Network Download
+          {
+            systemMonitor = {
+              title = "Download";
+              displayStyle = "org.kde.ksysguard.linechart";
+              sensors = [
+                {
+                  name = "network/all/download";
+                  color = "100,200,120";
+                  label = "Download";
+                }
+              ];
+            };
+          }
+
+          # Network Upload
+          {
+            systemMonitor = {
+              title = "Upload";
+              displayStyle = "org.kde.ksysguard.linechart";
+              sensors = [
+                {
+                  name = "network/all/upload";
+                  color = "255,137,53";
+                  label = "Upload";
+                }
+              ];
+            };
+          }
 
           "org.kde.plasma.systemtray"
 
