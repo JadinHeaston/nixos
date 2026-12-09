@@ -10,7 +10,7 @@ Reload: `sudo nixos-rebuild switch --flake .#{HOST_ID}`
 
 ### Plasma
 
-Reload Plasma: `systemctl -M {USERNAME}@ --user restart plasma-plasmashell.service`
+Reload Plasma: `systemctl -M {USER}@ --user restart plasma-plasmashell.service`
 
 ## Agenix
 
@@ -53,7 +53,7 @@ sudo ssh-keygen -t ed25519 -f /etc/ssh/agenix -N "" -C "agenix-host-{HOST_ID}"
 ### Preperation Steps (on current active host)
 
 1. Configure a new [host](./hosts) profile (minus the hardware configuration).
-2. [Generate an agenix host key](#Initial Key Generation - Host).
+2. [Generate an agenix host key](#initial-key-generation---host).
   - Ensure you don't overwrite the current host key.
   - This key will need manually moved to the new host.
 3. Add it to the [agenix-rules](secrets/agenix-rules.nix).
@@ -72,7 +72,7 @@ sudo ssh-keygen -t ed25519 -f /etc/ssh/agenix -N "" -C "agenix-host-{HOST_ID}"
 4. Copy the hardware-configuration from earlier to the new host profile directory: `cp ~/hardware-configuration.nix /etc/nixos/hosts/{HOST_ID}/`
   - You can clear out the temporary home directory hardware-configuration at this point. Safer to keep it for a bit though. - `rm ~/hardware-configuration.nix`
 5. Stage the new hardware-configuration file so agenix and nix can see it properly. `git add /etc/nixos/hosts/{HOST_ID}/hardware-configuration.nix`
-6. Move the user and host keys prepared during the [Preperation Steps](#Preperation Steps] (often on the installation USB).
+6. Move the user and host keys prepared during the [Preperation Steps](#preperation-steps-on-current-active-host] (often on the installation USB).
   - User Location: `~/.ssh/agenix`
   - Host Location: `/etc/ssh/agenix`
 6. Apply the configuration: `sudo nixos-rebuild switch --flake .#{HOST_ID}`
