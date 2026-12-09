@@ -1,8 +1,9 @@
-{ ... }:
+{ config, vars, ... }:
 
 {
   age.identityPaths = [
     "/etc/ssh/agenix"
+    "${config.users.users.${vars.username}.home}/.ssh/agenix"
   ];
 
   age.secrets.keedav = {
