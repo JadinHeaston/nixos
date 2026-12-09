@@ -114,6 +114,7 @@
 
     keepassxc
 
+    ncdu
     neovim
     steam
     vlc
