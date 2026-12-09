@@ -11,8 +11,6 @@ in
   # Shared secrets
   "keedav.age".publicKeys = [
     user
-    jadin-lt
-    jadin-pc
   ];
 
   # Personal-only secrets
